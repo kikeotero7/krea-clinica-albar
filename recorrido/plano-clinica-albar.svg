@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660" width="1800" height="1320" font-family="Figtree, Helvetica, Arial, sans-serif">
+  <title>Plano de Clínica Albar (ficticia) · 240 m² · Sevilla</title>
+  <rect width="900" height="660" fill="#f6f2ea"/>
+
+  <!-- Cabecera -->
+  <text x="40" y="34" font-family="Georgia, serif" font-size="22" fill="#1c2422">Clínica Albar · Plano de planta</text>
+  <text x="860" y="34" font-size="11" fill="#6b7471" text-anchor="end">Local ficticio · 20 × 12 m · 240 m² · escala 1 m = 40 px</text>
+
+  <!-- Suelos por zona -->
+  <g opacity=".9">
+    <rect x="40" y="60" width="800" height="200" fill="#fffdf9"/>
+    <rect x="40" y="260" width="800" height="60" fill="#efe6d6"/>
+    <rect x="40" y="320" width="800" height="220" fill="#fffdf9"/>
+    <rect x="40" y="320" width="360" height="220" fill="#f3ece0"/>
+    <rect x="540" y="60" width="160" height="200" fill="#fbf0e8"/>
+  </g>
+
+  <!-- Ventanas (patio interior arriba, calle abajo) -->
+  <g stroke="#9cc3d3" stroke-width="6">
+    <line x1="70" y1="60" x2="170" y2="60"/><line x1="230" y1="60" x2="330" y2="60"/>
+    <line x1="400" y1="60" x2="500" y2="60"/><line x1="570" y1="60" x2="670" y2="60"/>
+    <line x1="730" y1="60" x2="810" y2="60"/>
+    <line x1="60" y1="540" x2="200" y2="540"/><line x1="320" y1="540" x2="380" y2="540"/>
+  </g>
+
+  <!-- Muros -->
+  <g fill="none" stroke="#1c2422" stroke-width="5" stroke-linejoin="round">
+    <path d="M40 60H840V540H300M240 540H40Z"/>
+  </g>
+  <g fill="none" stroke="#1c2422" stroke-width="3">
+    <!-- Fila de gabinetes -->
+    <path d="M40 260H90M140 260H250M300 260H410M460 260H590M640 260H750M800 260H840"/>
+    <path d="M200 60V260M360 60V260M540 60V260M700 60V260"/>
+    <!-- Fila inferior -->
+    <path d="M220 320H230M400 320H420M470 320H560M600 320H640M690 320H740M790 320H840"/>
+    <path d="M400 320V540M540 320V540M620 320V540M720 320V540"/>
+    <!-- Recepción abierta a espera: solo un murete bajo -->
+    <path d="M220 320V360" stroke-dasharray="4 4"/>
+  </g>
+  <!-- Mampara de cristal de esterilización -->
+  <line x1="620" y1="320" x2="720" y2="320" stroke="#9cc3d3" stroke-width="4"/>
+
+  <!-- Puertas (arcos de apertura) -->
+  <g fill="none" stroke="#6b7471" stroke-width="1.4">
+    <path d="M90 260A50 50 0 0 1 140 210"/><path d="M250 260A50 50 0 0 1 300 210"/>
+    <path d="M410 260A50 50 0 0 1 460 210"/><path d="M590 260A50 50 0 0 1 640 210"/>
+    <path d="M750 260A50 50 0 0 1 800 210"/>
+    <path d="M420 320A50 50 0 0 0 470 370"/><path d="M560 320A40 40 0 0 0 600 360"/>
+    <path d="M740 320A50 50 0 0 0 790 370"/>
+    <path d="M240 540A60 60 0 0 1 300 480" stroke="#2b5a52" stroke-width="2"/>
+  </g>
+
+  <!-- Mobiliario -->
+  <g fill="#e3ece6" stroke="#2b5a52" stroke-width="1.5">
+    <!-- Sillones dentales -->
+    <rect x="95" y="120" width="40" height="80" rx="18"/><rect x="255" y="120" width="40" height="80" rx="18"/>
+    <rect x="430" y="115" width="42" height="85" rx="18"/><rect x="600" y="120" width="40" height="80" rx="18"/>
+    <rect x="750" y="120" width="40" height="80" rx="18"/>
+    <!-- Recepción: mostrador curvo -->
+    <path d="M250 450Q310 410 370 450V470Q310 430 250 470Z" fill="#d9c4a3" stroke="#8a6d45"/>
+    <!-- Sala de espera: sofás y mesa -->
+    <rect x="55" y="335" width="150" height="26" rx="10"/><rect x="55" y="500" width="150" height="26" rx="10"/>
+    <circle cx="130" cy="430" r="22" fill="#d9c4a3" stroke="#8a6d45"/>
+    <!-- Despacho: mesa redonda y pantalla -->
+    <circle cx="470" cy="450" r="30" fill="#d9c4a3" stroke="#8a6d45"/><rect x="430" y="525" width="80" height="8" rx="2" fill="#1c2422" stroke="none"/>
+    <!-- Esterilización: encimera -->
+    <rect x="630" y="500" width="80" height="28" rx="4"/>
+    <!-- RX / TAC -->
+    <circle cx="780" cy="440" r="32"/>
+  </g>
+  <!-- Plantas -->
+  <g fill="#7fa38f"><circle cx="60" cy="300" r="8"/><circle cx="820" cy="300" r="8"/><circle cx="215" cy="525" r="9"/><circle cx="385" cy="525" r="8"/></g>
+  <!-- Logo en pared de recepción -->
+  <g transform="translate(296 366) scale(.7)"><circle cx="20" cy="20" r="19" fill="#2b5a52"/><path d="M12.4 11.2c0-3.4 3-4.9 5.6-3.7.8.4 1.4.6 2 .6s1.2-.2 2-.6c2.6-1.2 5.6.3 5.6 3.7 0 3.6-1.2 5.4-1.7 8.4l-1.5 10.1c-.3 2-2.2 2-2.6.1l-1-5.2c-.3-1.5-1.3-1.5-1.6 0l-1 5.2c-.4 1.9-2.3 1.9-2.6-.1l-1.5-10.1c-.5-3-1.7-4.8-1.7-8.4Z" fill="#f6f2ea"/><path d="M15.6 25.4h8.8" stroke="#2b5a52" stroke-width="1.5" stroke-linecap="round"/></g>
+
+  <!-- Nombres de las salas -->
+  <g font-size="12" font-weight="600" fill="#1c2422" text-anchor="middle">
+    <text x="120" y="86">Gabinete 1</text><text x="120" y="100" font-weight="400" font-size="10.5" fill="#45504d">General</text>
+    <text x="280" y="86">Gabinete 2</text><text x="280" y="100" font-weight="400" font-size="10.5" fill="#45504d">Estética</text>
+    <text x="450" y="86">Gabinete 3</text><text x="450" y="100" font-weight="400" font-size="10.5" fill="#45504d">Implantes y cirugía</text>
+    <text x="620" y="86">Gabinete 4</text><text x="620" y="100" font-weight="400" font-size="10.5" fill="#45504d">Infantil</text>
+    <text x="770" y="86">Higiene</text><text x="770" y="100" font-weight="400" font-size="10.5" fill="#45504d">Higienistas</text>
+    <text x="440" y="294" font-size="11" fill="#6b7471" letter-spacing="3">PASILLO</text>
+    <text x="130" y="390">Sala de espera</text>
+    <text x="310" y="400">Recepción</text>
+    <text x="470" y="398">Diagnóstico</text><text x="470" y="412" font-weight="400" font-size="10.5" fill="#45504d">Pantalla 3D</text>
+    <text x="580" y="440">Aseos</text>
+    <text x="670" y="352">Esterilización</text><text x="670" y="366" font-weight="400" font-size="10.5" fill="#45504d">Tras cristal</text>
+    <text x="780" y="352">Rayos X</text><text x="780" y="366" font-weight="400" font-size="10.5" fill="#45504d">TAC y escáner</text>
+    <text x="215" y="566" fill="#2b5a52">Entrada</text>
+  </g>
+
+  <!-- Recorrido del vídeo -->
+  <path d="M270 600V520Q270 470 310 440Q250 420 140 440Q150 330 160 290H470Q470 250 470 170M470 290H670V360M670 290H620Q620 200 620 170M620 290H520Q470 330 470 420" fill="none" stroke="#c8664a" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round" opacity=".9"/>
+  <g font-size="11" font-weight="700" fill="#fff" text-anchor="middle">
+    <g><circle cx="270" cy="600" r="11" fill="#c8664a"/><text x="270" y="604">1</text></g>
+    <g><circle cx="320" cy="430" r="11" fill="#c8664a"/><text x="320" y="434">2</text></g>
+    <g><circle cx="130" cy="455" r="11" fill="#c8664a"/><text x="130" y="459">3</text></g>
+    <g><circle cx="300" cy="290" r="11" fill="#c8664a"/><text x="300" y="294">4</text></g>
+    <g><circle cx="470" cy="165" r="11" fill="#c8664a"/><text x="470" y="169">5</text></g>
+    <g><circle cx="670" cy="380" r="11" fill="#c8664a"/><text x="670" y="384">6</text></g>
+    <g><circle cx="620" cy="165" r="11" fill="#c8664a"/><text x="620" y="169">7</text></g>
+    <g><circle cx="470" cy="420" r="11" fill="#c8664a"/><text x="470" y="424">8</text></g>
+  </g>
+
+  <!-- Calle y leyenda -->
+  <text x="560" y="560" font-size="10.5" fill="#6b7471" text-anchor="middle" letter-spacing="4">CALLE · FACHADA CON ESCAPARATE</text>
+  <g font-size="10.5" fill="#45504d">
+    <circle cx="48" cy="630" r="6" fill="#c8664a"/><text x="60" y="634">Recorrido del vídeo: 1 Entrada · 2 Recepción · 3 Sala de espera · 4 Pasillo · 5 Gabinete de implantes · 6 Esterilización · 7 Gabinete infantil · 8 Diagnóstico</text>
+    <line x1="640" y1="648" x2="660" y2="648" stroke="#9cc3d3" stroke-width="5"/><text x="666" y="652">Ventanas y cristal</text>
+    <text x="760" y="652">Plano ficticio · KREAVANCE</text>
+  </g>
+</svg>

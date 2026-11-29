@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Figtree:wght@600&display=block" rel="stylesheet">
+<style>
+  html,body{margin:0;background:transparent}
+  .logo{display:flex;align-items:center;gap:34px;padding:40px 60px;width:max-content}
+  .logo svg{width:150px;height:150px;flex:none}
+  .t b{display:block;font:500 92px/1 "Fraunces",Georgia,serif;letter-spacing:-.01em;font-variation-settings:"opsz" 144}
+  .t small{display:block;font:600 27px/1 "Figtree",sans-serif;letter-spacing:.2em;text-transform:uppercase;margin-top:16px}
+  .verde b{color:#2b5a52}.verde small{color:#2b5a52;opacity:.75}
+  .blanco b,.blanco small{color:#fff}.blanco small{opacity:.85}
+</style></head>
+<body>
+<div class="logo" id="logo">
+  <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="var(--c1)"/><path d="M12 13.4C12 9.7 15 8.3 17.5 9.2 18.6 9.6 19.4 10.6 20.1 10.6S21.5 9.6 22.6 9.2C25 8.3 28 9.7 28 13.4 28 16.6 26.9 18.8 26.4 21.6L25.4 28.8C25.1 31.1 23.1 31.2 22.7 29L21.3 21.2C21 19.4 19 19.4 18.7 21.2L17.3 29C16.9 31.2 14.9 31.1 14.6 28.8L13.6 21.6C13.1 18.8 12 16.6 12 13.4Z" fill="var(--c2)"/><path d="M20.4 10.95C19.5 11.8 18.4 12.1 17.3 11.9" fill="none" stroke="var(--c1)" stroke-width=".9" stroke-linecap="round"/></svg>
+  <div class="t"><b>Clínica Albar</b><small>Dentistas · Sevilla</small></div>
+</div>
+<script>
+  const v = new URLSearchParams(location.search).get("v") || "verde";
+  const l = document.getElementById("logo"); l.classList.add(v);
+  l.style.setProperty("--c1", v === "verde" ? "#2b5a52" : "#ffffff");
+  l.style.setProperty("--c2", v === "verde" ? "#ffffff" : "#2b5a52");
+</script>
+</body></html>

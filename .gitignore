@@ -1,0 +1,12 @@
+# Material de trabajo pesado (se queda solo en el ordenador)
+recorrido/clips/
+recorrido/video/
+recorrido/fotos/
+recorrido/fotos-limpias/
+recorrido/fotos-retocadas/
+recorrido/gemini-finales/
+recorrido/portada/
+recorrido/comparativa-logo.png
+recorrido/logo-clinica-albar-v1-antiguo.*
+Thumbs.db
+.DS_Store
