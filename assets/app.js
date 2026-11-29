@@ -190,7 +190,7 @@ if (window.gsap) {
         onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: 1.2, ease: "power2.out", stagger: 0.1 }) });
       // 08 · Texto que se ilumina palabra a palabra
       const words = SplitText.create(".light-words", { type: "words", aria: "none" }); // el texto sigue legible para lectores de pantalla
-      gsap.fromTo(words.words, { opacity: 0.5 }, { opacity: 1, ease: "none", stagger: 0.1,
+      gsap.fromTo(words.words, { opacity: 0.68 }, { opacity: 1, ease: "none", stagger: 0.1,
         scrollTrigger: { trigger: ".light-words", start: "top 80%", end: "bottom 45%", scrub: true } });
       // 02 · Foto que crece hasta llenar la pantalla (efecto estrella)
       gsap.timeline({ scrollTrigger: { trigger: ".grow", start: "top top", end: desktop ? "+=110%" : "+=60%", scrub: true, pin: true } })
