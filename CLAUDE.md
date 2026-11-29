@@ -46,3 +46,10 @@ Protocolo KREAVANCE (`krea-legal-apps`). Revisado el 29-11-2026.
 - GitHub Pages no lee `.htaccess`. La protección la da la CSP en `meta`. Si algún día se pasa al hosting de OVH, el `.htaccess` ya está preparado.
 - Portfolio en PDF: `../portfolio-clinica-albar/Clinica-Albar-Portfolio-Web-KREAVANCE.pdf` (fuente: `portfolio.html`).
 - El material pesado de `recorrido/` (clips, vídeo maestro y fotos originales) no se sube: está en `.gitignore`.
+
+## Calidad (Lighthouse, móvil, 30-11-2026)
+
+- Rendimiento 98 · Accesibilidad 100 · Buenas prácticas 100 · SEO 66.
+- El SEO sale bajo a propósito: la demo lleva `noindex`. En una web real, al quitarlo, sale 100.
+- Medidas: FCP 1,0 s · LCP 2,2 s · TBT 0 ms · CLS 0,003.
+- Para comprobarlo de nuevo: https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fclinica-albar.kreavance.es%2F&form_factor=mobile
