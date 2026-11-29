@@ -38,3 +38,11 @@ Protocolo KREAVANCE (`krea-legal-apps`). Revisado el 29-11-2026.
 - `index.html` y `legal.html` llevan CSP en etiqueta `meta`: solo recursos propios, ningún script en línea, sin iframes.
 - `.htaccess` (Apache, OVH): HTTPS obligatorio, HSTS, nosniff, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy, CSP con `frame-ancestors`, sin listado de carpetas y sin servir `.md`, `.py`, `.sh` ni `.git`.
 - Lo que escribe el usuario se pinta con `textContent` o se escapa (`esc()`). No hay `eval` ni dependencias de terceros en tiempo de ejecución.
+
+## Publicación
+
+- Repo público: https://github.com/kikeotero7/krea-clinica-albar (rama `main`, GitHub Pages desde la raíz).
+- Dirección: https://clinica-albar.kreavance.es. En OVH, zona DNS de kreavance.es: `CNAME clinica-albar → kikeotero7.github.io.`. HTTPS forzado.
+- GitHub Pages no lee `.htaccess`. La protección la da la CSP en `meta`. Si algún día se pasa al hosting de OVH, el `.htaccess` ya está preparado.
+- Portfolio en PDF: `../portfolio-clinica-albar/Clinica-Albar-Portfolio-Web-KREAVANCE.pdf` (fuente: `portfolio.html`).
+- El material pesado de `recorrido/` (clips, vídeo maestro y fotos originales) no se sube: está en `.gitignore`.
