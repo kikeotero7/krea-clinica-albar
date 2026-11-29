@@ -150,6 +150,9 @@ document.getElementById("insForm").addEventListener("submit", (e) => {
   const v = document.getElementById("tourVid"), b = document.getElementById("tourPlay");
   if (!v) return;
   const txt = b.querySelector(".tv-txt");
+  // La portada del vídeo se carga al acercarse, para no competir con la foto de arriba
+  const setPoster = () => { if (v.dataset.poster && !v.poster) v.poster = v.dataset.poster; };
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { setPoster(); o.disconnect(); } }, { rootMargin: "800px" }).observe(v); else setPoster();
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let userPaused = false;
   const sync = () => { const on = !v.paused; b.setAttribute("aria-pressed", on); txt.textContent = on ? "Pausar" : "Ver recorrido"; };
