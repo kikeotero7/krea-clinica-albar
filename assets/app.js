@@ -160,8 +160,21 @@ document.getElementById("insForm").addEventListener("submit", (e) => {
   v.addEventListener("play", sync); v.addEventListener("pause", sync);
   b.addEventListener("click", () => { if (v.paused) { userPaused = false; play(); } else { userPaused = true; v.pause(); } });
   if (!reduce && "IntersectionObserver" in window) {
-    new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!userPaused) play(); } else v.pause(); }, { threshold: .45 }).observe(v);
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && !big.open) { if (!userPaused) play(); } else v.pause(); }, { threshold: .45 }).observe(v);
   }
+  // En grande: al tocar el vídeo (o «En grande») se abre entero, desde el principio y con sus controles
+  const big = document.getElementById("tourBig"), bv = document.getElementById("tourBigVid"), bigBtn = document.getElementById("tourBigBtn");
+  const openBig = () => {
+    if (!big || typeof big.showModal !== "function") { window.open("assets/video/recorrido-clinica-albar.mp4", "_blank", "noopener"); return; }
+    v.pause(); big.showModal(); bv.preload = "auto"; bv.currentTime = 0;
+    const p = bv.play(); if (p) p.catch(() => {});
+    document.getElementById("tourBigX").focus();
+  };
+  v.addEventListener("click", openBig);
+  bigBtn.addEventListener("click", openBig);
+  document.getElementById("tourBigX").addEventListener("click", () => big.close());
+  big.addEventListener("click", (e) => { if (e.target === big) big.close(); });
+  big.addEventListener("close", () => { bv.pause(); bigBtn.focus(); });
 })();
 
 /* ---------- Movimiento (GSAP + Lenis) ---------- */
