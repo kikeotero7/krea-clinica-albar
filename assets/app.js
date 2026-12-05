@@ -21,7 +21,7 @@ addEventListener("scroll", () => top_.classList.toggle("scrolled", scrollY > 10)
   const abierto = (d) => d.getDay() !== 0 && d.getDay() !== 6;
   const SELLO = ["DOM","LUN","MAR","MIÉ","JUE","VIE","SÁB"];
   const MES = new Intl.DateTimeFormat("es-ES", { month: "short" });
-  const pasada = (di, h) => { if (di !== 0) return false; const [hh, mm] = h.split(":"), n = new Date(); return +hh * 60 + +mm <= n.getHours() * 60 + n.getMinutes(); };
+  const pasada = (di, h) => { const [hh, mm] = h.split(":"), t = new Date(days[di]); t.setHours(+hh, +mm, 0, 0); return t.getTime() <= Date.now(); };
   const busy = (di, h) => pasada(di, h) || ((di * 7 + HORAS.indexOf(h) * 3 + (st.sede || 0)) % 5) === 0;
   let aviso = null;
   const tira = () => days.map((d, i) => { const ok = abierto(d);
