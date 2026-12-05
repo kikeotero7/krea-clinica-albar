@@ -90,6 +90,7 @@ addEventListener("scroll", () => top_.classList.toggle("scrolled", scrollY > 10)
     if (b.dataset.h) { st.hora = b.dataset.h; root.querySelectorAll(".slot").forEach(s => s.setAttribute("aria-pressed", s === b)); return; }
     if ("back" in b.dataset) { aviso = null; st.step--; render(); return; }
     if ("next" in b.dataset) {
+      if (st.step >= 2 && st.hora && pasada(st.day, st.hora)) { st.hora = null; st.step = 2; render(); return err("Esa hora ya ha pasado. Elige otra."); }
       if (st.step === 0 && st.motivo == null) return err("Elige un motivo para seguir.");
       if (st.step === 1 && st.sede == null) return err("Elige una sede.");
       if (st.step === 2 && (st.day == null || !st.hora)) return err("Elige un día y una hora.");
