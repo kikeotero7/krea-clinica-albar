@@ -15,10 +15,19 @@ addEventListener("scroll", () => top_.classList.toggle("scrolled", scrollY > 10)
   const DOCS = [["Sin preferencia", "La primera hora libre"], ["Dra. Elena Marín", "General y estética"], ["Dr. Javier Ruiz", "Implantes y cirugía"], ["Dra. Lucía Ortega", "Ortodoncia"]];
   const HORAS = ["09:00","09:45","10:30","11:15","12:00","12:45","16:30","17:15","18:00","18:45","19:30"];
   const st = { step: 0, motivo: null, sede: null, doc: 0, day: null, hora: null };
-  const fmtDay = new Intl.DateTimeFormat("es-ES", { weekday: "short" });
   const fmtLong = new Intl.DateTimeFormat("es-ES", { weekday: "long", day: "numeric", month: "long" });
-  const days = []; { const d = new Date(); d.setHours(0,0,0,0); while (days.length < 12) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0 && d.getDay() !== 6) days.push(new Date(d)); } }
-  const busy = (di, h) => ((di * 7 + HORAS.indexOf(h) * 3 + (st.sede || 0)) % 5) === 0;
+  // Tira de 14 días desde hoy; sábados y domingos, cerrado
+  const days = []; { const d = new Date(); d.setHours(0,0,0,0); while (days.length < 14) { days.push(new Date(d)); d.setDate(d.getDate() + 1); } }
+  const abierto = (d) => d.getDay() !== 0 && d.getDay() !== 6;
+  const SELLO = ["DOM","LUN","MAR","MIÉ","JUE","VIE","SÁB"];
+  const MES = new Intl.DateTimeFormat("es-ES", { month: "short" });
+  const pasada = (di, h) => { if (di !== 0) return false; const [hh, mm] = h.split(":"), n = new Date(); return +hh * 60 + +mm <= n.getHours() * 60 + n.getMinutes(); };
+  const busy = (di, h) => pasada(di, h) || ((di * 7 + HORAS.indexOf(h) * 3 + (st.sede || 0)) % 5) === 0;
+  let aviso = null;
+  const tira = () => days.map((d, i) => { const ok = abierto(d);
+    return `<button type="button" class="day${ok ? "" : " cerrado"}" data-day="${i}" aria-pressed="${st.day === i}"${ok ? "" : ' aria-disabled="true"'} aria-label="${fmtLong.format(d)}${ok ? "" : ", cerrado"}"><i aria-hidden="true">${i === 0 ? "HOY" : i === 1 ? "MAÑANA" : SELLO[d.getDay()]}</i><b aria-hidden="true">${d.getDate()}</b><small aria-hidden="true">${ok ? MES.format(d).replace(".", "").toUpperCase() : "CERRADO"}</small></button>`; }).join("");
+  const avisoHtml = () => { if (aviso == null) return ""; const N = []; for (let i = aviso + 1; i < days.length && N.length < 3; i++) if (abierto(days[i])) N.push(i);
+    return `<div class="tav" role="status"><p>El <b>${fmtLong.format(days[aviso])}</b> la clínica está cerrada: abrimos de lunes a viernes.</p><p class="tav-s">Próximos días abiertos:</p><div class="tav-b">${N.map(i => `<button type="button" class="opt" data-day="${i}">${fmtLong.format(days[i]).replace(/^./, (c) => c.toUpperCase())}</button>`).join("")}</div></div>`; };
   const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
   const prog = () => `<div class="prog" aria-hidden="true">${[0,1,2,3].map(i => `<span class="${i <= st.step ? "on" : ""}"></span>`).join("")}</div>`;
   const nav = (next = "Continuar") => `<div class="book-nav">${st.step > 0 ? `<button class="btn btn-line" data-back>Atrás</button>` : "<span></span>"}<button class="btn btn-main" data-next>${next}</button></div><p class="book-err" role="alert"></p>`;
@@ -35,7 +44,7 @@ addEventListener("scroll", () => top_.classList.toggle("scrolled", scrollY > 10)
         <p class="lbl-g">Profesional</p><div class="opts">${DOCS.map((m, i) => opt("doc", i, m, st.doc === i)).join("")}</div>` + nav();
     } else if (st.step === 2) {
       h += `<h3 class="step-t">Elige día y hora</h3><p class="step-s">Paso 3 de 4 · ${SEDES[st.sede][0]}</p>
-        <div class="days" role="group" aria-label="Día">${days.map((d, i) => `<button type="button" class="day" data-day="${i}" aria-pressed="${st.day === i}"><small>${fmtDay.format(d)}</small><b>${d.getDate()}</b></button>`).join("")}</div>
+        <div class="days" role="group" aria-label="Día">${tira()}</div>${avisoHtml()}
         <p class="lbl-g">${st.day == null ? "Elige un día para ver las horas" : "Horas libres el " + fmtLong.format(days[st.day])}</p>
         <div class="slots" role="group" aria-label="Hora">${st.day == null ? "" : HORAS.map(t => `<button type="button" class="slot" data-h="${t}" aria-pressed="${st.hora === t}" ${busy(st.day, t) ? "disabled aria-label='" + t + " ocupada'" : ""}>${t}</button>`).join("")}</div>` + nav();
     } else if (st.step === 3) {
@@ -73,7 +82,9 @@ addEventListener("scroll", () => top_.classList.toggle("scrolled", scrollY > 10)
   root.addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.g) { st[b.dataset.g] = +b.dataset.i; if (b.dataset.g === "sede") { st.hora = null; } render(false); root.querySelector(`[data-g="${b.dataset.g}"][data-i="${b.dataset.i}"]`).focus(); return; }
-    if (b.dataset.day) { st.day = +b.dataset.day; st.hora = null; render(false); root.querySelector(`[data-day="${b.dataset.day}"]`).focus(); return; }
+    if (b.dataset.day) { const i = +b.dataset.day;
+      if (!abierto(days[i])) { aviso = i; render(false); root.querySelector(".tav .opt")?.focus(); return; }
+      aviso = null; st.day = i; st.hora = null; render(false); const s = root.querySelector(`.day[data-day="${i}"]`); s.scrollIntoView({ block: "nearest", inline: "nearest" }); s.focus({ preventScroll: true }); return; }
     if (b.dataset.h) { st.hora = b.dataset.h; root.querySelectorAll(".slot").forEach(s => s.setAttribute("aria-pressed", s === b)); return; }
     if ("back" in b.dataset) { st.step--; render(); return; }
     if ("next" in b.dataset) {

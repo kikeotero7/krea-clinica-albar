@@ -445,11 +445,24 @@ h2 em,h1 em{font-style:italic;color:var(--green)}
 .opt b{display:block;font-weight:600}
 .opt small{color:var(--muted);font-size:13.5px}
 .lbl-g{font-weight:600;font-size:14px;margin:18px 0 10px}
-.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
-.day{flex:0 0 74px;scroll-snap-align:start;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;cursor:pointer;font:inherit;color:var(--ink)}
-.day small{display:block;color:var(--muted);font-size:12px;text-transform:capitalize}
-.day b{display:block;font:400 24px/1.1 var(--f-serif)}
-.day[aria-pressed="true"]{border-color:var(--green);background:var(--green-l)}
+.book-main{min-width:0}
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.day{flex:0 0 68px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:88px;padding:0 0 8px;overflow:hidden;background:#fff;border:2px solid var(--line);border-radius:14px;text-align:center;cursor:pointer;font:inherit;color:var(--ink);transition:border-color .15s,transform .15s}
+.day i{display:block;width:100%;padding:4px 0;background:var(--green);color:#fff;font:700 10.5px/1.2 var(--f-sans);font-style:normal;letter-spacing:.06em}
+.day b{display:block;font:400 26px/1.1 var(--f-serif);margin-top:4px}
+.day small{display:block;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.04em}
+.day[aria-pressed="true"]{border:3px solid var(--green);background:var(--green-l);transform:translateY(-2px)}
+.day[aria-pressed="true"] small{color:var(--green-d)}
+.day.cerrado{cursor:not-allowed;color:#8a96a0;background:repeating-linear-gradient(135deg,#f4f7f6 0 6px,#fff 6px 12px)}
+.day.cerrado i{background:#e3e9e7;color:#5f6b68}
+.day.cerrado small{font-size:9.5px;color:#7a8582}
+@media (hover:hover){.day:not(.cerrado):hover{border-color:var(--green);transform:translateY(-2px)}}
+.day:focus-visible,.tav .opt:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.tav{margin-top:12px;padding:14px 16px;border:1.5px solid var(--line);border-left:4px solid var(--green);border-radius:14px;background:#f7fbf9;font-size:14.5px}
+.tav p{margin:0}.tav-s{margin-top:8px!important;font-weight:600;font-size:13.5px}
+.tav-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tav .opt{width:auto;min-height:44px;padding:10px 14px;border-radius:999px;font-size:14.5px;align-items:center}
+@media (prefers-reduced-motion:reduce){.day{transition:none}.day:hover,.day[aria-pressed="true"]{transform:none}}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
 .slot{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:10px 0;font:600 15px/1 var(--f-sans);cursor:pointer;color:var(--ink)}
 .slot[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
@@ -933,6 +946,6 @@ h2 em,h1 em{font-style:italic;color:var(--green)}
 <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="assets/vendor/SplitText.min.js"></script>
 <script defer src="assets/vendor/lenis.min.js"></script>
-<script defer src="assets/app.js?v=11300043"></script>
+<script defer src="assets/app.js?v=12050001"></script>
 </body>
 </html>
