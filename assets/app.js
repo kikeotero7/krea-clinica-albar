@@ -83,10 +83,12 @@ addEventListener("scroll", () => top_.classList.toggle("scrolled", scrollY > 10)
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.g) { st[b.dataset.g] = +b.dataset.i; if (b.dataset.g === "sede") { st.hora = null; } render(false); root.querySelector(`[data-g="${b.dataset.g}"][data-i="${b.dataset.i}"]`).focus(); return; }
     if (b.dataset.day) { const i = +b.dataset.day;
-      if (!abierto(days[i])) { aviso = i; render(false); root.querySelector(".tav .opt")?.focus(); return; }
+      if (!abierto(days[i])) { // si la tira se acaba, se alarga lo justo para ofrecer 3 días abiertos
+        while (days.slice(i + 1).filter(abierto).length < 3) { const d = new Date(days[days.length - 1]); d.setDate(d.getDate() + 1); days.push(d); }
+        aviso = i; render(false); root.querySelector(".tav .opt")?.focus(); return; }
       aviso = null; st.day = i; st.hora = null; render(false); const s = root.querySelector(`.day[data-day="${i}"]`); s.scrollIntoView({ block: "nearest", inline: "nearest" }); s.focus({ preventScroll: true }); return; }
     if (b.dataset.h) { st.hora = b.dataset.h; root.querySelectorAll(".slot").forEach(s => s.setAttribute("aria-pressed", s === b)); return; }
-    if ("back" in b.dataset) { st.step--; render(); return; }
+    if ("back" in b.dataset) { aviso = null; st.step--; render(); return; }
     if ("next" in b.dataset) {
       if (st.step === 0 && st.motivo == null) return err("Elige un motivo para seguir.");
       if (st.step === 1 && st.sede == null) return err("Elige una sede.");
@@ -103,7 +105,7 @@ addEventListener("scroll", () => top_.classList.toggle("scrolled", scrollY > 10)
         // Registro del consentimiento (en la versión real se guarda en el servidor; aquí solo se muestra)
         st.consent = { fecha: new Date(), docs: ["Privacidad v1.0", "Datos de salud v1.0"].concat(f.wa.checked ? ["WhatsApp"] : [], f.com.checked ? ["Comunicaciones"] : []) };
       }
-      st.step++; render();
+      aviso = null; st.step++; render();
     }
   });
   render(false);
