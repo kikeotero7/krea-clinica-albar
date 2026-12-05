@@ -51,7 +51,8 @@ addEventListener("scroll", () => top_.classList.toggle("scrolled", scrollY > 10)
           <label><input type="checkbox" name="wa"> <span>Quiero recibir la confirmación y el recordatorio por WhatsApp.</span></label>
           <label><input type="checkbox" name="com"> <span>Quiero recibir novedades y promociones de la clínica. Puedo darme de baja cuando quiera.</span></label>
           <p class="checks-note">Si pides cita para un menor de 14 años, debes ser su madre, padre o tutor. Puedes retirar cada consentimiento cuando quieras escribiendo a la clínica.</p>
-        </div></form>` + nav("Confirmar cita");
+        </div></form>` + nav("Confirmar cita") + `
+        <p class="rgpd"><b>Protección de datos.</b> Responsable: <i>Clínica Albar, S.L. (ejemplo)</i>. Finalidad: gestionar tu cita y, si lo marcas, avisarte por WhatsApp y enviarte novedades. Legitimación: tu consentimiento. Destinatarios: nadie, salvo obligación legal. Derechos: acceder, corregir, borrar y los demás que te da la ley, escribiendo a la clínica. Más información en la <a href="legal.html#privacidad" target="_blank" rel="noopener">política de privacidad</a>.</p>`;
     } else {
       const code = "ALB-" + Math.random().toString(36).slice(2, 6).toUpperCase();
       const d = days[st.day], [hh, mm] = st.hora.split(":");
