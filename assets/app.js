@@ -57,7 +57,7 @@ addEventListener("scroll", () => top_.classList.toggle("scrolled", scrollY > 10)
         <div class="checks">
           <label><input type="checkbox" name="priv" required> <span>He leído la <a href="legal.html#privacidad" target="_blank" rel="noopener">política de privacidad</a> (v1.0) y acepto que la clínica use mis datos para gestionar esta cita. <span class="req">Obligatoria</span></span></label>
           <label><input type="checkbox" name="salud" required> <span>Doy mi consentimiento expreso para que la clínica trate el motivo de mi cita, que es un dato de salud. <span class="req">Obligatoria</span></span></label>
-          <label><input type="checkbox" name="wa"> <span>Quiero recibir la confirmación y el recordatorio por WhatsApp.</span></label>
+          <label class="tg"><span>Quiero recibir la confirmación y el recordatorio por WhatsApp.</span><input type="checkbox" name="wa" role="switch"></label>
           <label><input type="checkbox" name="com"> <span>Quiero recibir novedades y promociones de la clínica. Puedo darme de baja cuando quiera.</span></label>
           <p class="checks-note">Si pides cita para un menor de 14 años, debes ser su madre, padre o tutor. Puedes retirar cada consentimiento cuando quieras escribiendo a la clínica.</p>
         </div></form>` + nav("Confirmar cita");
